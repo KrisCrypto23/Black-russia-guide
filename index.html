@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Black Russia — Мегапак 10в1</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --br-bg: #0a0a0f;
+  --br-bg2: #060608;
+  --br-panel: #111118;
+  --br-card: #161620;
+  --br-border: #2a2a3a;
+  --br-red: #cc0000;
+  --br-red2: #ff2222;
+  --br-gold: #d4a017;
+  --br-gold2: #f5c842;
+  --br-blue: #1a6bb5;
+  --br-blue2: #2c8de0;
+  --br-green: #1a8a3a;
+  --br-green2: #28c455;
+  --br-orange: #c45a00;
+  --br-orange2: #ff7a1a;
+  --br-text: #d8d8e8;
+  --br-muted: #666680;
+  --font-head: 'Oswald', sans-serif;
+  --font-body: 'Roboto', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  background: var(--br-bg);
+  color: var(--br-text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* NOISE TEXTURE */
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none; z-index:0;
+}
+
+/* PROGRESS BAR */
+.reading-bar {
+  position:fixed; top:0; left:0; height:3px;
+  background:linear-gradient(90deg, var(--br-red), var(--br-gold));
+  z-index:9999; width:0%; transition:width 0.1s;
+}
+
+/* ===== HERO ===== */
+.hero {
+  position:relative;
+  min-height:500px;
+  display:flex; flex-direction:column;
+  justify-content:flex-end;
+  padding:0;
+  overflow:hidden;
+  border-bottom:3px solid var(--br-red);
+}
+
+.hero-bg {
+  position:absolute; inset:0;
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.8) 70%, var(--br-bg) 100%),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 20px,
+      rgba(204,0,0,0.03) 20px,
+      rgba(204,0,0,0.03) 21px
+    ),
+    radial-gradient(ellipse 80% 60% at 60% 30%, rgba(30,10,10,0.9) 0%, rgba(6,6,8,1) 100%);
+}
+
+/* City skyline stickers */
+.hero-city {
+  position:absolute;
+  bottom:0; left:0; right:0;
+  height:160px;
+  background:
+    linear-gradient(to bottom, transparent 0%, rgba(10,10,15,0.6) 100%);
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  gap:3px;
+  padding:0 5%;
+  overflow:hidden;
+}
+
+.building {
+  background:linear-gradient(to top, #1a1a28, #0d0d18);
+  border-top:2px solid rgba(204,0,0,0.3);
+  flex-shrink:0;
+  position:relative;
+}
+
+.building::after {
+  content:'';
+  position:absolute;
+  top:5px; left:50%;
+  transform:translateX(-50%);
+  width:4px; height:4px;
+  background:var(--br-red);
+  border-radius:50%;
+  box-shadow:0 0 6px var(--br-red);
+  animation:blink 2s infinite;
+}
+
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.2;} }
+
+.hero-content {
+  position:relative; z-index:1;
+  padding:2.5rem 2.5rem 2rem;
+  max-width:960px; margin:0 auto; width:100%;
+}
+
+.hero-label {
+  font-family:var(--font-mono);
+  font-size:11px; color:var(--br-red);
+  letter-spacing:0.3em; text-transform:uppercase;
+  margin-bottom:0.75rem;
+  display:flex; align-items:center; gap:10px;
+}
+
+.hero-label::before {
+  content:''; width:24px; height:2px;
+  background:var(--br-red);
+}
+
+.hero h1 {
+  font-family:var(--font-head);
+  font-size:clamp(2.2rem, 6vw, 4.5rem);
+  font-weight:700;
+  color:#fff;
+  line-height:1;
+  letter-spacing:0.05em;
+  text-transform:uppercase;
+}
+
+.hero h1 .accent {
+  color:var(--br-red);
+  text-shadow:0 0 20px rgba(204,0,0,0.5);
+}
+
+.hero-sub {
+  margin-top:0.75rem;
+  font-size:13px; color:var(--br-muted);
+  font-family:var(--font-mono);
+  letter-spacing:0.08em;
+}
+
+/* PACK BADGES ROW */
+.pack-badges {
+  display:flex; gap:8px; flex-wrap:wrap;
+  margin-top:1.5rem;
+}
+
+.pack-badge {
+  background:rgba(204,0,0,0.1);
+  border:1px solid rgba(204,0,0,0.3);
+  padding:5px 12px;
+  font-family:var(--font-head);
+  font-size:12px;
+  color:var(--br-red2);
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  transition:background 0.2s;
+}
+
+.pack-badge:hover { background:rgba(204,0,0,0.2); }
+
+/* STAT ROW */
+.hero-stats {
+  display:flex; gap:0; margin-top:1.75rem;
+  border:1px solid var(--br-border);
+  flex-wrap:wrap;
+}
+
+.hstat {
+  padding:0.75rem 1.25rem;
+  background:rgba(17,17,24,0.9);
+  border-right:1px solid var(--br-border);
+  text-align:center; flex:1; min-width:110px;
+}
+.hstat:last-child{border-right:none;}
+.hstat-val {
+  font-family:var(--font-head);
+  font-size:1.6rem; font-weight:700;
+  display:block; line-height:1;
+}
+.hstat-label {
+  font-family:var(--font-mono); font-size:10px;
+  color:var(--br-muted); text-transform:uppercase;
+  letter-spacing:0.1em; margin-top:4px; display:block;
+}
+
+/* ===== LAYOUT ===== */
+.container { max-width:960px; margin:0 auto; padding:0 1.5rem; position:relative; z-index:1; }
+
+/* ===== TOC ===== */
+.toc {
+  background:var(--br-panel);
+  border-left:3px solid var(--br-red);
+  border-top:1px solid var(--br-border);
+  border-right:1px solid var(--br-border);
+  border-bottom:1px solid var(--br-border);
+  padding:1.5rem 1.75rem;
+  margin:2rem 0;
+}
+
+.toc-title {
+  font-family:var(--font-head);
+  font-size:14px; letter-spacing:0.15em;
+  color:var(--br-red); text-transform:uppercase;
+  margin-bottom:1rem;
+}
+
+.toc-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:4px 24px;
+}
+
+.toc a {
+  color:var(--br-muted); text-decoration:none;
+  font-size:13px; font-family:var(--font-mono);
+  transition:color 0.2s;
+  display:flex; align-items:center; gap:8px;
+  padding:3px 0;
+}
+
+.toc a::before { content:'►'; font-size:8px; color:var(--br-red); }
+.toc a:hover { color:var(--br-gold2); }
+
+/* ===== SECTIONS ===== */
+.section {
+  padding:2.5rem 0;
+  border-bottom:1px solid var(--br-border);
+}
+.section:last-child{border-bottom:none;}
+
+.section-header {
+  display:flex; align-items:center; gap:14px;
+  margin-bottom:1.75rem;
+}
+
+.section-num {
+  font-family:var(--font-head);
+  font-size:12px; color:#fff;
+  background:var(--br-red);
+  padding:3px 10px;
+  letter-spacing:0.1em;
+  flex-shrink:0;
+}
+
+.section-title {
+  font-family:var(--font-head);
+  font-size:clamp(1.3rem, 3.5vw, 1.9rem);
+  font-weight:600;
+  color:#fff;
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+}
+
+.section-icon { font-size:1.6rem; flex-shrink:0; }
+
+p { margin-bottom:0.9rem; }
+strong { color:#fff; font-weight:500; }
+
+/* ===== ALERT BLOCKS ===== */
+.alert {
+  padding:1rem 1.25rem;
+  margin:1.25rem 0;
+  border-left:3px solid;
+  background:rgba(0,0,0,0.3);
+  position:relative;
+}
+
+.alert-label {
+  font-family:var(--font-head);
+  font-size:12px; letter-spacing:0.1em;
+  text-transform:uppercase; margin-bottom:5px;
+}
+
+.alert-danger  { border-color:var(--br-red2); }
+.alert-danger  .alert-label { color:var(--br-red2); }
+.alert-success { border-color:var(--br-green2); }
+.alert-success .alert-label { color:var(--br-green2); }
+.alert-gold    { border-color:var(--br-gold2); }
+.alert-gold    .alert-label { color:var(--br-gold2); }
+.alert-info    { border-color:var(--br-blue2); }
+.alert-info    .alert-label { color:var(--br-blue2); }
+.alert p { font-size:14px; margin-bottom:0; }
+
+/* ===== CARDS ===== */
+.cards-grid {
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr));
+  gap:10px; margin:1.25rem 0;
+}
+
+.br-card {
+  background:var(--br-card);
+  border:1px solid var(--br-border);
+  border-top:2px solid var(--br-red);
+  padding:1rem 1.1rem;
+  transition:border-color 0.2s, transform 0.2s;
+}
+.br-card:hover { border-color:var(--br-gold); transform:translateY(-2px); }
+.br-card-icon { font-size:1.8rem; margin-bottom:6px; display:block; }
+.br-card-title {
+  font-family:var(--font-head); font-size:14px;
+  color:#fff; text-transform:uppercase; letter-spacing:0.05em;
+  margin-bottom:4px;
+}
+.br-card-val {
+  font-family:var(--font-head); font-size:1.5rem;
+  color:var(--br-gold2); display:block;
+}
+.br-card-desc { font-size:12px; color:var(--br-muted); margin-top:3px; }
+
+/* ===== TERM TABLE ===== */
+.term-table {
+  width:100%; border-collapse:collapse;
+  margin:1.25rem 0; font-size:13px;
+}
+
+.term-table th {
+  font-family:var(--font-head); font-size:11px;
+  text-transform:uppercase; letter-spacing:0.1em;
+  color:var(--br-muted); padding:8px 12px;
+  text-align:left; border-bottom:2px solid var(--br-border);
+  background:var(--br-panel);
+}
+
+.term-table td {
+  padding:9px 12px;
+  border-bottom:1px solid rgba(42,42,58,0.5);
+  vertical-align:top;
+}
+
+.term-table tr:hover td { background:rgba(255,255,255,0.02); }
+
+.term-code {
+  font-family:var(--font-mono); font-size:13px;
+  font-weight:700; color:var(--br-red2);
+  white-space:nowrap;
+}
+
+.term-name { color:#fff; font-weight:500; margin-bottom:2px; }
+.term-desc { font-size:12px; color:var(--br-muted); }
+.term-example { font-size:11px; color:var(--br-green2); font-style:italic; margin-top:3px; }
+
+/* ===== COMMANDS ===== */
+.cmd-section { margin:1rem 0; }
+.cmd-group-title {
+  font-family:var(--font-head); font-size:12px;
+  color:var(--br-gold); text-transform:uppercase;
+  letter-spacing:0.12em; margin-bottom:8px;
+  padding-bottom:5px; border-bottom:1px solid var(--br-border);
+}
+
+.cmd-grid {
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
+  gap:6px; margin-bottom:16px;
+}
+
+.cmd-item {
+  background:var(--br-card);
+  border:1px solid var(--br-border);
+  padding:7px 10px;
+  display:flex; align-items:flex-start; gap:8px;
+}
+
+.cmd-code {
+  font-family:var(--font-mono); font-size:12px;
+  color:var(--br-gold2); flex-shrink:0;
+  background:rgba(212,160,23,0.1);
+  padding:1px 6px; border-radius:2px;
+  white-space:nowrap;
+}
+
+.cmd-desc { font-size:12px; color:var(--br-text); }
+
+/* ===== CALL SCRIPT ===== */
+.call-block {
+  background:var(--br-card);
+  border:1px solid var(--br-border);
+  border-left:3px solid var(--br-gold);
+  margin:10px 0;
+  overflow:hidden;
+}
+
+.call-header {
+  background:rgba(212,160,23,0.1);
+  padding:7px 12px;
+  font-family:var(--font-head); font-size:12px;
+  color:var(--br-gold2); text-transform:uppercase; letter-spacing:0.1em;
+  display:flex; align-items:center; gap:8px;
+}
+
+.call-q {
+  padding:8px 12px 4px;
+  font-size:13px; color:var(--br-muted);
+  font-family:var(--font-mono);
+}
+.call-q::before { content:'❓ '; color:var(--br-blue2); }
+
+.call-a {
+  padding:4px 12px 10px;
+  font-size:13px; color:var(--br-text);
+}
+.call-a::before { content:'✅ '; font-size:13px; }
+
+/* ===== STEPS ===== */
+.steps { margin:1rem 0; }
+.step {
+  display:flex; gap:14px;
+  margin-bottom:1.25rem; position:relative;
+}
+.step:not(:last-child)::after {
+  content:''; position:absolute;
+  left:19px; top:40px; bottom:-8px;
+  width:2px;
+  background:linear-gradient(180deg, var(--br-red), transparent);
+}
+.step-num {
+  width:38px; height:38px;
+  background:var(--br-red);
+  color:#fff; font-family:var(--font-head);
+  font-size:14px; font-weight:700;
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+}
+.step-title {
+  font-family:var(--font-head); font-size:15px; font-weight:600;
+  color:#fff; text-transform:uppercase; letter-spacing:0.04em;
+  margin-bottom:4px;
+}
+.step-desc { font-size:13px; color:var(--br-text); }
+
+/* ===== CHECKLIST ===== */
+.checklist { list-style:none; margin:1rem 0; }
+.checklist li {
+  display:flex; align-items:flex-start; gap:10px;
+  padding:7px 0; border-bottom:1px solid rgba(42,42,58,0.4);
+  font-size:13px;
+}
+.checklist li:last-child{border-bottom:none;}
+.check-box {
+  width:20px; height:20px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:11px; flex-shrink:0; margin-top:1px;
+  border:2px solid;
+}
+.ck-ok   { color:var(--br-green2); border-color:var(--br-green2); background:rgba(40,196,85,0.1); }
+.ck-warn { color:var(--br-red2);   border-color:var(--br-red2);   background:rgba(255,34,34,0.1); }
+.ck-gold { color:var(--br-gold2);  border-color:var(--br-gold2);  background:rgba(245,200,66,0.1); }
+
+/* ===== INCOME TABLE ===== */
+.income-row {
+  display:flex; align-items:center; gap:10px;
+  padding:9px 12px;
+  border-bottom:1px solid rgba(42,42,58,0.4);
+  font-size:13px;
+  transition:background 0.2s;
+}
+.income-row:hover { background:rgba(255,255,255,0.02); }
+.income-icon { font-size:1.4rem; flex-shrink:0; }
+.income-name { font-weight:500; color:#fff; min-width:130px; font-family:var(--font-head); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+.income-lvl { font-family:var(--font-mono); font-size:11px; color:var(--br-muted); min-width:60px; }
+.income-val { font-family:var(--font-mono); font-size:13px; font-weight:700; margin-left:auto; white-space:nowrap; }
+
+/* ===== HIGHLIGHT ===== */
+.hl   { color:var(--br-gold2); font-weight:500; }
+.hl-r { color:var(--br-red2);  font-weight:500; }
+.hl-g { color:var(--br-green2); font-weight:500; }
+.hl-b { color:var(--br-blue2); font-weight:500; }
+
+/* ===== QUOTE ===== */
+.quote-block {
+  background:var(--br-card);
+  border-left:3px solid var(--br-blue2);
+  padding:0.85rem 1.1rem;
+  margin:1rem 0;
+  font-family:var(--font-mono); font-size:13px;
+  color:var(--br-blue2);
+}
+
+/* ===== VIP TABLE ===== */
+.vip-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:10px; margin:1.25rem 0;
+}
+.vip-card {
+  background:var(--br-card); border:1px solid var(--br-border);
+  padding:1rem; text-align:center;
+}
+.vip-tier {
+  font-family:var(--font-head); font-size:1.1rem;
+  font-weight:700; text-transform:uppercase;
+  letter-spacing:0.08em; margin-bottom:6px;
+}
+.vip-price { font-family:var(--font-mono); font-size:12px; color:var(--br-muted); margin-bottom:8px; }
+.vip-perks { font-size:11px; color:var(--br-text); line-height:1.6; }
+
+/* ===== FOOTER ===== */
+.guide-footer {
+  background:var(--br-panel);
+  border-top:3px solid var(--br-red);
+  padding:2rem 1.5rem;
+  text-align:center; position:relative; z-index:1;
+}
+.footer-logo {
+  font-family:var(--font-head);
+  font-size:2rem; font-weight:700;
+  color:#fff; letter-spacing:0.1em;
+  text-transform:uppercase;
+}
+.footer-logo span { color:var(--br-red); }
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:640px){
+  .hero-content { padding:1.5rem 1rem; }
+  .container { padding:0 0.75rem; }
+  .toc-grid { grid-template-columns:1fr; }
+  .cards-grid { grid-template-columns:1fr 1fr; }
+  .vip-grid { grid-template-columns:1fr; }
+  .hero-stats { flex-direction:column; }
+  .hstat { border-right:none; border-bottom:1px solid var(--br-border); }
+  .hstat:last-child{border-bottom:none;}
+  .cmd-grid { grid-template-columns:1fr; }
+  .hero-city { display:none; }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(18px); }
+  to { opacity:1; transform:translateY(0); }
+}
+.fade-in { opacity:0; transform:translateY(18px); transition:opacity 0.5s ease, transform 0.5s ease; }
+.fade-in.visible { opacity:1; transform:translateY(0); }
+
+.hero h1, .hero-sub, .hero-stats, .pack-badges {
+  animation:fadeUp 0.6s ease both;
+}
+.hero-sub { animation-delay:0.1s; }
+.pack-badges { animation-delay:0.2s; }
+.hero-stats { animation-delay:0.3s; }
+</style>
+</head>
+<body>
+
+<div class="reading-bar" id="readingBar"></div>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <div class="hero-bg"></div>
+
+  <!-- City skyline -->
+  <div class="hero-city">
+    <div class="building" style="width:28px;height:90px;"></div>
+    <div class="building" style="width:40px;height:120px;"></div>
+    <div class="building" style="width:24px;height:70px;"></div>
+    <div class="building" style="width:55px;height:140px;"></div>
+    <div class="building" style="width:32px;height:100px;"></div>
+    <div class="building" style="width:22px;height:60px;"></div>
+    <div class="building" style="width:48px;height:110px;"></div>
+    <div class="building" style="width:36px;height:85px;"></div>
+    <div class="building" style="width:60px;height:130px;"></div>
+    <div class="building" style="width:26px;height:75px;"></div>
+    <div class="building" style="width:44px;height:95px;"></div>
+    <div class="building" style="width:18px;height:55px;"></div>
+    <div class="building" style="width:50px;height:115px;"></div>
+    <div class="building" style="width:34px;height:80px;"></div>
+    <div class="building" style="width:42px;height:105px;"></div>
+    <div class="building" style="width:20px;height:65px;"></div>
+    <div class="building" style="width:38px;height:88px;"></div>
+    <div class="building" style="width:52px;height:125px;"></div>
+    <div class="building" style="width:30px;height:72px;"></div>
+    <div class="building" style="width:46px;height:98px;"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-label">Black Russia CRMP · Мегапак · 2026</div>
+    <h1><span class="accent">BLACK</span> RUSSIA<br>МЕГАПАК <span class="accent">10в1</span></h1>
+    <div class="hero-sub">ВСЁ ЧТО НУЖНО ЗНАТЬ · ОБЗВОНЫ · ФАРМ · КОМАНДЫ · КАРЬЕРА</div>
+    <div class="pack-badges">
+      <span class="pack-badge">☎ Обзвоны</span>
+      <span class="pack-badge">💰 Фарм 50к+</span>
+      <span class="pack-badge">⚡ Прокачка</span>
+      <span class="pack-badge">📋 Команды</span>
+      <span class="pack-badge">👮 Стать Админом</span>
+      <span class="pack-badge">🚗 Перекуп</span>
+      <span class="pack-badge">🏢 Бизнес</span>
+      <span class="pack-badge">🏆 RP Термины</span>
+      <span class="pack-badge">💎 VIP</span>
+      <span class="pack-badge">🔥 Секреты</span>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat">
+        <span class="hstat-val" style="color:var(--br-red2);">10</span>
+        <span class="hstat-label">Разделов</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-val" style="color:var(--br-gold2);">50+</span>
+        <span class="hstat-label">Команд</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-val" style="color:var(--br-green2);">300к</span>
+        <span class="hstat-label">₽/час макс</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-val" style="color:var(--br-blue2);">20+</span>
+        <span class="hstat-label">RP Терминов</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MAIN ===== -->
+<div class="container">
+
+  <div class="toc" style="margin-top:2rem;">
+    <div class="toc-title">► Содержание пака</div>
+    <div class="toc-grid">
+      <a href="#basics">Основы и старт</a>
+      <a href="#terms">RP-термины (для обзвона)</a>
+      <a href="#callscripts">Шаблоны обзвонов</a>
+      <a href="#commands">Полный список команд</a>
+      <a href="#money">Как фармить 50к+/день</a>
+      <a href="#lvlup">Как быстро поднять уровень</a>
+      <a href="#reseller">Как стать перекупом</a>
+      <a href="#admin">Как стать хелпером/админом</a>
+      <a href="#business">Бизнес и VIP</a>
+      <a href="#secrets">Секреты и фишки</a>
+    </div>
+  </div>
+
+  <!-- ===== S1: BASICS ===== -->
+  <div class="section fade-in" id="basics">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <span class="section-icon">🎮</span>
+      <h2 class="section-title">Основы и старт</h2>
+    </div>
+
+    <p>Black Russia — это мобильный CRMP (GTA Criminal Russia Multiplayer) проект. Ты играешь за персонажа по RP-правилам: говоришь от его имени, соблюдаешь законы игры, строишь карьеру. Это не просто игра — это виртуальная жизнь.</p>
+
+    <div class="cards-grid">
+      <div class="br-card">
+        <span class="br-card-icon">📱</span>
+        <div class="br-card-title">Платформа</div>
+        <div class="br-card-desc">Android. Устанавливается через официальный лаунчер проекта, не из магазина приложений.</div>
+      </div>
+      <div class="br-card">
+        <span class="br-card-icon">👤</span>
+        <div class="br-card-title">Никнейм</div>
+        <div class="br-card-desc">Формат: <strong>Имя_Фамилия</strong> (например: Ivan_Petrov). Использование реального формата обязательно!</div>
+      </div>
+      <div class="br-card">
+        <span class="br-card-icon">💊</span>
+        <div class="br-card-title">Медкарта</div>
+        <div class="br-card-desc">Нужна для армии и работ. Оформляется в больнице (/gps → Больница). Бесплатно.</div>
+      </div>
+      <div class="br-card">
+        <span class="br-card-icon">🚗</span>
+        <div class="br-card-title">Права</div>
+        <div class="br-card-desc">Категория B — для большинства авто. Автошкола: /gps → Автошкола. Нужны для многих работ.</div>
+      </div>
+      <div class="br-card">
+        <span class="br-card-icon">💰</span>
+        <div class="br-card-title">PayDay</div>
+        <div class="br-card-desc">Зарплата + опыт — каждый час по расписанию (21:00, 22:00...). Быть активным 20 мин!</div>
+      </div>
+      <div class="br-card">
+        <span class="br-card-icon">🔑</span>
+        <div class="br-card-title">Промокоды</div>
+        <div class="br-card-desc">Вводить через меню. Дают деньги, авто, VIP. Актуальные коды — на официальных страницах проекта.</div>
+      </div>
+    </div>
+
+    <div class="alert alert-gold">
+      <div class="alert-label">⭐ Первые шаги — что делать сразу</div>
+      <p>
+        1. Введи промокоды при старте — они дают стартовый буст<br>
+        2. Получи медкарту в больнице<br>
+        3. Сдай на права категории B<br>
+        4. Вступи в Армию — лучший старт для новичка<br>
+        5. Открой <strong>/quests</strong> — выполняй квесты для опыта и денег<br>
+        6. Открой блокпасс (значок ★) — там ежедневные задания с наградами
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== S2: RP TERMS ===== -->
+  <div class="section fade-in" id="terms">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <span class="section-icon">📖</span>
+      <h2 class="section-title">RP-термины — выучи перед обзвоном</h2>
+    </div>
+
+    <p>Это самое важное для обзвона на любую должность. На <span class="hl">хелпера, лидера, администратора</span> — везде спрашивают термины. Учи наизусть, отвечай уверенно.</p>
+
+    <table class="term-table">
+      <thead>
+        <tr>
+          <th>Термин</th>
+          <th>Расшифровка и значение</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="term-code">RP</span></td>
+          <td>
+            <div class="term-name">Role Play — Ролевая игра</div>
+            <div class="term-desc">Игра по ролям, когда ты отыгрываешь своего персонажа. Ты делаешь и говоришь то, что сделал бы твой герой в реальной жизни.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="term-code">IC</span></td>
+          <td>
+            <div class="term-name">In Character — Информация в образе персонажа</div>
+            <div class="term-desc">Всё, что происходит внутри игры и касается твоего персонажа. Имена, события, диалоги в игровом чате — всё IC.</div>
+            <div class="term-example">Пример: Ты видишь имя над головой игрока — это IC информация и ты можешь на неё реагировать.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="term-code">OOC</span></td>
+          <td>
+            <div class="term-name">Out Of Character — Вне образа персонажа</div>
+            <div class="term-desc">Всё, что не касается игрового мира: реальная жизнь, Discord, VK, команда /b или /n в чате. OOC нельзя использовать в IC!</div>
+            <div class="term-example">Пример: Узнал ник врага в Discord и убил его в игре — это нарушение (MG).</div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="term-code">DM</span></td>
+          <td>
+            <div class="term-name">Death Match — Убийство без причины</div>
+            <div class="term-desc">Убийство или нанесение урона игроку без IC-причины. Одно из самых частых нарушений на сервере.</div>
+            <div class="term-example">Пример: Подошёл к незнакомцу и начал стрелять — DM. Наказание: бан.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="term-code">MG</span></td>
+          <td>
+            <div class="term-name">Meta Gaming — Использование OOC информации в IC</div>
+            <div class="term-desc">Использование информации из реального мира (Discord, форум, ник над головой) в игровой ситуации.</div>
+            <div class="term-example">Пример: "Привет, Ваня!" — обратился по нику, не познакомившись в RP. Нарушение!</div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="term-code">PG</span></td>
+          <td>
+            <div class="term-name">Power Gaming — Преувеличение возможностей персонажа</div>
+            <div class="term-desc">Делать вещи, невозможные в реальной жизни: бить 1 против 5 вооружённых, игнорировать пули, не бояться за жизнь.</div>
+            <div class="term-example">Пример: Тебя окружили 4 бойца с пушками — а ты атакуешь голыми руками. PG.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="term-code">RK</span></td>
+          <td>
+            <div class="term-name">Revenge Kill — Убийство из мести</div>
+            <div class="term-desc">Вернуться после смерти и убить того, кто тебя убил. После смерти твой персонаж "не помнит" что с ним произошло.</div>
+            <div class="term-example">Пример: Тебя убили, ты воскрес и поехал мстить — RK. Запрещено!</div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="term-code">TK</span></td>
+          <td>
+            <div class="term-name">Team Kill — Убийство члена своей команды/фракции</div>
+            <div class="term-desc">Убивать своих. В любой фракции — тяжёлое нарушение. Может повлечь вылет из организации и бан.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="term-code">SK</span></td>
+          <td>
+            <div class="term-name">Spawn Kill — Убийство на точке возрождения</div>
+            <div class="term-desc">Убийство игрока в момент, когда он только появился на точке. Запрещено — человек ещё не успел осмотреться.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="term-code">ЗЗ / ZZ</span></td>
+          <td>
+            <div class="term-name">Зелёная Зона (Green Zone)</div>
+            <div class="term-desc">Территория, где запрещено наносить урон: мэрия, больница, вокзал, банк, заправки. Значок в игре показывает границу.</div>
+            <div class="term-example">Убивать в ЗЗ = немедленный бан. Без исключений!</div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="term-code">ЦК / CK</span></td>
+          <td>
+            <div class="term-name">Character Kill — Смерть персонажа</div>
+            <div class="term-desc">Полное RP-убийство персонажа с потерей всего. Проводится только с разрешения администрации или в рамках серьёзного RP-события.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="term-code">ОРП</span></td>
+          <td>
+            <div class="term-name">Отход от Ролевой Игры</div>
+            <div class="term-desc">Выход из образа: говоришь как игрок, а не как персонаж. Писать "лол", "gg", "иди нафиг ты нуб" в IC-чате — ОРП.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="term-code">/me</span></td>
+          <td>
+            <div class="term-name">Описание действия персонажа</div>
+            <div class="term-desc">Команда для отыгровки действий: "/me достаёт удостоверение и показывает его". Пишется от третьего лица.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="term-code">/do</span></td>
+          <td>
+            <div class="term-name">Описание окружающей обстановки</div>
+            <div class="term-desc">Описание того, что видят окружающие: "/do На столе лежит телефон". Используется при обысках, осмотрах.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="term-code">ЧС</span></td>
+          <td>
+            <div class="term-name">Чёрный Список</div>
+            <div class="term-desc">Игрок или должность в чёрном списке — нельзя вступить во фракцию, подать заявку, занять должность. Выдаётся за нарушения.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="term-code">ВАР / ВАРН</span></td>
+          <td>
+            <div class="term-name">Предупреждение (Warning)</div>
+            <div class="term-desc">Административное предупреждение за нарушение правил. Обычно 3 варна = бан.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="term-code">АФК</span></td>
+          <td>
+            <div class="term-name">AFK — Away From Keyboard</div>
+            <div class="term-desc">Неактивность. За долгое АФК кикают с сервера. Чтобы остаться — ложись спать в казарме (/anim 30 1).</div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="term-code">ДБ</span></td>
+          <td>
+            <div class="term-name">Drive By — Стрельба с транспортного средства</div>
+            <div class="term-desc">Убийство с движущейся машины или с водительского места. В большинстве случаев запрещено без IC-причины.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="term-code">БХ</span></td>
+          <td>
+            <div class="term-name">Bunny Hopping — Прыжки для ускорения</div>
+            <div class="term-desc">Использование непрерывных прыжков для увеличения скорости. Запрещено как игровой эксплойт.</div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="alert alert-danger">
+      <div class="alert-label">❗ Важно на обзвоне</div>
+      <p>Самые частые вопросы при обзвоне: "Что такое DM?", "Что такое MG?", "Что такое ЗЗ?", "Чем отличается IC от OOC?". Отвечай чётко и своими словами. Не зазубривай механически — пойми суть каждого термина.</p>
+    </div>
+  </div>
+
+  <!-- ===== S3: CALL SCRIPTS ===== -->
+  <div class="section fade-in" id="callscripts">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <span class="section-icon">☎️</span>
+      <h2 class="section-title">Шаблоны ответов на обзвоны</h2>
+    </div>
+
+    <p>Обзвон — это голосовое или текстовое собеседование перед получением должности (хелпер, лидер, член фракции). Проводится в Discord или в игре. Ниже — реальные вопросы и <span class="hl">правильные ответы, которые принимают администраторы</span>.</p>
+
+    <!-- БАЗОВЫЕ -->
+    <div style="margin:1.5rem 0 0.5rem; font-family:var(--font-head); font-size:13px; color:var(--br-gold2); letter-spacing:0.1em; text-transform:uppercase; border-bottom:1px solid var(--br-border); padding-bottom:6px;">◆ Базовые вопросы — любой обзвон</div>
+
+    <div class="call-block">
+      <div class="call-header">🎯 Общие RP правила</div>
+      <div class="call-q">Что такое Role Play?</div>
+      <div class="call-a">Role Play — это отыгрыш роли своего персонажа в игровом мире. Я должен вести себя так, как вёл бы себя мой персонаж в реальной жизни.</div>
+      <div class="call-q">Что такое DM?</div>
+      <div class="call-a">DM (Death Match) — это убийство или нанесение урона другому игроку без весомой IC-причины. Является грубым нарушением правил сервера.</div>
+      <div class="call-q">Что такое MG?</div>
+      <div class="call-a">MG (Meta Gaming) — использование информации из реального мира (OOC) в игровых ситуациях (IC). Например, узнать противника по нику в Discord и атаковать его в игре.</div>
+      <div class="call-q">Что такое Зелёная Зона?</div>
+      <div class="call-a">Зелёная Зона — территория, где запрещено наносить урон игрокам: мэрия, больница, банк, вокзал. Убийство в ЗЗ — немедленный бан.</div>
+      <div class="call-q">Чем отличается IC от OOC?</div>
+      <div class="call-a">IC — это всё, что происходит в игровом мире и касается персонажа. OOC — это информация из реального мира, не связанная с персонажем. Нельзя использовать OOC информацию в IC-ситуациях.</div>
+      <div class="call-q">Что такое RK?</div>
+      <div class="call-a">RK (Revenge Kill) — убийство игрока, который убил тебя ранее. После смерти мой персонаж "не помнит" о произошедшем, поэтому мстить запрещено.</div>
+      <div class="call-q">Можно ли убивать без причины?</div>
+      <div class="call-a">Нет. Убийство без IC-причины — это DM, тяжёлое нарушение правил, которое влечёт бан.</div>
+      <div class="call-q">Как правильно представиться незнакомому игроку?</div>
+      <div class="call-a">По RP я не знаю имён других персонажей. Нужно сначала познакомиться: "Привет, меня зовут [имя персонажа], а ты кто?"</div>
+    </div>
+
+    <div class="call-block">
+      <div class="call-header">🧠 Ситуационные вопросы</div>
+      <div class="call-q">Тебя остановил сотрудник ГИБДД. Твои действия?</div>
+      <div class="call-a">Останавливаю машину, выхожу по требованию, вежливо здороваюсь, предъявляю документы по запросу (/me достаёт документы и передаёт инспектору). Соблюдаю субординацию.</div>
+      <div class="call-q">Ты видишь, что игрок нарушает правила. Что делаешь?</div>
+      <div class="call-a">Фиксирую нарушение (скриншот/видео), отправляю репорт через /report или /n, чётко описываю ситуацию. Сам не наказываю и не конфликтую.</div>
+      <div class="call-q">Тебя грабят. Как себя вести?</div>
+      <div class="call-a">Выполняю требования грабителей (это RP-ситуация). Не пытаюсь бежать если оружие направлено. После завершения ситуации могу обратиться в полицию в IC-формате.</div>
+      <div class="call-q">Ты нашёл баг в игре. Что делаешь?</div>
+      <div class="call-a">Не использую баг в личных целях. Сообщаю об этом администрации через /report или на форуме. Использование багов запрещено и карается баном.</div>
+    </div>
+
+    <!-- ДЛЯ ХЕЛПЕРА/АГЕНТА ПОДДЕРЖКИ -->
+    <div style="margin:1.5rem 0 0.5rem; font-family:var(--font-head); font-size:13px; color:var(--br-gold2); letter-spacing:0.1em; text-transform:uppercase; border-bottom:1px solid var(--br-border); padding-bottom:6px;">◆ Обзвон на Хелпера / Агента поддержки</div>
+
+    <div class="call-block">
+      <div class="call-header">🎓 Хелпер / Агент поддержки</div>
+      <div class="call-q">Зачем ты хочешь стать хелпером?</div>
+      <div class="call-a">Хочу помогать новым игрокам быстрее разобраться в механиках сервера, отвечать на вопросы в репортах и делать игровое сообщество лучше.</div>
+      <div class="call-q">Игрок пишет в репорт: "Как найти ГИБДД?". Твой ответ?</div>
+      <div class="call-a">Открой меню /gps, выбери раздел "Государственные организации" → "ГИБДД". На карте появится маркер с маршрутом. Также можно ввести /gps в чате.</div>
+      <div class="call-q">С какого уровня открывается работа Водолаза?</div>
+      <div class="call-a">Работа Водолаза открывается с 18 уровня. Нужны права на водный транспорт.</div>
+      <div class="call-q">Как игроку получить опыт для повышения уровня?</div>
+      <div class="call-a">Опыт даётся каждый PayDay (каждый час), если игрок был активен минимум 20 минут. Также — за выполнение квестов (/quests) и заданий блокпасса.</div>
+      <div class="call-q">Что делать, если игрок хочет уволиться из организации?</div>
+      <div class="call-a">Если есть VIP — команда /leave. Без VIP — попросить лидера или его заместителя уволить через рацию /r. Также можно обратиться к руководству фракции.</div>
+      <div class="call-q">Каким рангом в организации является Заместитель?</div>
+      <div class="call-a">Заместитель — это второй по значимости ранг после Лидера. Обычно имеет права на набор и увольнение рядовых членов.</div>
+    </div>
+
+    <!-- ДЛЯ ЛИДЕРКИ -->
+    <div style="margin:1.5rem 0 0.5rem; font-family:var(--font-head); font-size:13px; color:var(--br-gold2); letter-spacing:0.1em; text-transform:uppercase; border-bottom:1px solid var(--br-border); padding-bottom:6px;">◆ Обзвон на Лидера организации</div>
+
+    <div class="call-block">
+      <div class="call-header">👑 Лидерский обзвон</div>
+      <div class="call-q">Перечисли обязанности лидера фракции.</div>
+      <div class="call-a">Набор и увольнение членов, поддержание онлайна фракции, организация мероприятий, соблюдение и контроль правил фракции, отчётность перед администрацией.</div>
+      <div class="call-q">Какие качества должен иметь хороший лидер?</div>
+      <div class="call-a">Адекватность, ответственность, активность, грамотность, умение общаться с людьми, знание правил сервера и фракции, справедливость при принятии решений.</div>
+      <div class="call-q">Что ты будешь делать, если член твоей фракции нарушил правила?</div>
+      <div class="call-a">Сначала выясню обстоятельства, поговорю с игроком. Если нарушение подтверждено — применю внутренние меры (предупреждение, понижение в ранге, увольнение). При серьёзном нарушении — обращусь к администрации.</div>
+      <div class="call-q">Что входит в полный срок лидера?</div>
+      <div class="call-a">Полный срок лидера — 25 дней. После успешного отстаивания срока открывается возможность подать заявку на должность Администратора.</div>
+      <div class="call-q">С какого уровня можно подать заявку на лидера?</div>
+      <div class="call-a">В государственных организациях — с 10 уровня. В нелегальных (ОПГ) — с 8 уровня.</div>
+      <div class="call-q">Как вступить в ОПГ?</div>
+      <div class="call-a">Два способа: дождаться собеседования от лидера в игре, либо заполнить заявку на форуме сервера в соответствующем разделе организации.</div>
+    </div>
+
+    <!-- ОПГ -->
+    <div class="call-block">
+      <div class="call-header">💀 Вступление в ОПГ / Криминал</div>
+      <div class="call-q">Почему хочешь вступить в ОПГ?</div>
+      <div class="call-a">Хочу развиваться в криминальном направлении RP, участвовать в бизнес-варах, строить карьеру в организации и вносить вклад в её развитие.</div>
+      <div class="call-q">Что такое FCK (ФЦК)?</div>
+      <div class="call-a">FCK — это Faction Character Kill, убийство персонажа по инициативе лидера фракции за серьёзные нарушения внутренних правил или предательство. Проводится с одобрения администрации.</div>
+      <div class="call-q">Можешь ли ты нападать на членов другой ОПГ без причины?</div>
+      <div class="call-a">Нет. Для начала конфликта нужна IC-причина (территория, долг, оскорбление). Без причины — это DM, нарушение правил сервера.</div>
+    </div>
+
+    <div class="alert alert-success">
+      <div class="alert-label">✅ Советы по прохождению обзвона</div>
+      <p>
+        <strong>1. Говори уверенно и чётко</strong> — мямля и паузы создают плохое впечатление<br>
+        <strong>2. Отвечай своими словами</strong> — проверяющие слышат заученные ответы<br>
+        <strong>3. Знай команды через /gps</strong> — часто спрашивают "где найти X"<br>
+        <strong>4. Не бойся сказать "не знаю, уточню"</strong> — лучше честность, чем ложь<br>
+        <strong>5. Читай правила сервера на форуме</strong> — там точные формулировки<br>
+        <strong>6. Выгляди активным</strong> — спрашивай вопросы, проявляй интерес к должности
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== S4: COMMANDS ===== -->
+  <div class="section fade-in" id="commands">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <span class="section-icon">⌨️</span>
+      <h2 class="section-title">Полный список команд</h2>
+    </div>
+
+    <p>Все команды вводятся в игровом чате через слэш <span class="hl">/команда</span>. Некоторые требуют VIP, ранг или уровень.</p>
+
+    <!-- ОСНОВНЫЕ -->
+    <div class="cmd-section">
+      <div class="cmd-group-title">🔰 Основные / Ежедневные</div>
+      <div class="cmd-grid">
+        <div class="cmd-item"><span class="cmd-code">/quests</span><span class="cmd-desc">Просмотр доступных квестов</span></div>
+        <div class="cmd-item"><span class="cmd-code">/gps</span><span class="cmd-desc">Навигатор — найти любое место</span></div>
+        <div class="cmd-item"><span class="cmd-code">/inv</span><span class="cmd-desc">Открыть инвентарь</span></div>
+        <div class="cmd-item"><span class="cmd-code">/stats</span><span class="cmd-desc">Статистика персонажа</span></div>
+        <div class="cmd-item"><span class="cmd-code">/time</span><span class="cmd-desc">Текущее игровое время</span></div>
+        <div class="cmd-item"><span class="cmd-code">/id [ник]</span><span class="cmd-desc">Узнать ID игрока по нику</span></div>
+        <div class="cmd-item"><span class="cmd-code">/history</span><span class="cmd-desc">История смены ников</span></div>
+        <div class="cmd-item"><span class="cmd-code">/admins</span><span class="cmd-desc">Список администраторов онлайн</span></div>
+        <div class="cmd-item"><span class="cmd-code">/helpers</span><span class="cmd-desc">Список хелперов онлайн</span></div>
+        <div class="cmd-item"><span class="cmd-code">/info</span><span class="cmd-desc">Информация о свободном имуществе</span></div>
+        <div class="cmd-item"><span class="cmd-code">/donate</span><span class="cmd-desc">Меню доната и VIP</span></div>
+        <div class="cmd-item"><span class="cmd-code">/leave</span><span class="cmd-desc">Покинуть организацию (нужен VIP)</span></div>
+      </div>
+    </div>
+
+    <!-- RP КОМАНДЫ -->
+    <div class="cmd-section">
+      <div class="cmd-group-title">🎭 RP-команды</div>
+      <div class="cmd-grid">
+        <div class="cmd-item"><span class="cmd-code">/me [текст]</span><span class="cmd-desc">Описать действие персонажа от 3-го лица</span></div>
+        <div class="cmd-item"><span class="cmd-code">/do [текст]</span><span class="cmd-desc">Описать окружение / обстановку</span></div>
+        <div class="cmd-item"><span class="cmd-code">/try [действие]</span><span class="cmd-desc">Попытка совершить действие (50/50)</span></div>
+        <div class="cmd-item"><span class="cmd-code">/b [текст]</span><span class="cmd-desc">OOC-чат (вне образа, по-игровым вопросам)</span></div>
+        <div class="cmd-item"><span class="cmd-code">/n [текст]</span><span class="cmd-desc">NonRP-чат (вне образа)</span></div>
+        <div class="cmd-item"><span class="cmd-code">/report [текст]</span><span class="cmd-desc">Обращение к администрации</span></div>
+        <div class="cmd-item"><span class="cmd-code">/anim [ID] [1/0]</span><span class="cmd-desc">Анимации. /anim 30 1 — ложиться спать</span></div>
+        <div class="cmd-item"><span class="cmd-code">/s [текст]</span><span class="cmd-desc">Крик (слышно далеко)</span></div>
+        <div class="cmd-item"><span class="cmd-code">/w [ID] [текст]</span><span class="cmd-desc">Шёпот (только рядом стоящий)</span></div>
+        <div class="cmd-item"><span class="cmd-code">/pm [ID] [текст]</span><span class="cmd-desc">Личное сообщение игроку</span></div>
+        <div class="cmd-item"><span class="cmd-code">/witness [ID]</span><span class="cmd-desc">Предложить стать свидетелем на свадьбе</span></div>
+        <div class="cmd-item"><span class="cmd-code">/give [ID] [сумма]</span><span class="cmd-desc">Передать деньги игроку</span></div>
+      </div>
+    </div>
+
+    <!-- ТРАНСПОРТ -->
+    <div class="cmd-section">
+      <div class="cmd-group-title">🚗 Транспорт</div>
+      <div class="cmd-grid">
+        <div class="cmd-item"><span class="cmd-code">/engine</span><span class="cmd-desc">Заглушить/запустить двигатель</span></div>
+        <div class="cmd-item"><span class="cmd-code">/lock</span><span class="cmd-desc">Закрыть/открыть свою машину</span></div>
+        <div class="cmd-item"><span class="cmd-code">/park</span><span class="cmd-desc">Запарковать машину (сохранить позицию)</span></div>
+        <div class="cmd-item"><span class="cmd-code">/trunk</span><span class="cmd-desc">Открыть багажник</span></div>
+        <div class="cmd-item"><span class="cmd-code">/hood</span><span class="cmd-desc">Открыть капот</span></div>
+        <div class="cmd-item"><span class="cmd-code">/vehstat</span><span class="cmd-desc">Статистика транспортного средства</span></div>
+        <div class="cmd-item"><span class="cmd-code">/carjack</span><span class="cmd-desc">Начать угон автомобиля</span></div>
+        <div class="cmd-item"><span class="cmd-code">/scarjack</span><span class="cmd-desc">Остановить угон</span></div>
+      </div>
+    </div>
+
+    <!-- ТЕЛЕФОН -->
+    <div class="cmd-section">
+      <div class="cmd-group-title">📱 Телефон и связь</div>
+      <div class="cmd-grid">
+        <div class="cmd-item"><span class="cmd-code">/call [номер]</span><span class="cmd-desc">Позвонить на номер</span></div>
+        <div class="cmd-item"><span class="cmd-code">/sms [номер] [текст]</span><span class="cmd-desc">Отправить SMS</span></div>
+        <div class="cmd-item"><span class="cmd-code">/togphone</span><span class="cmd-desc">Отключить/включить телефон</span></div>
+        <div class="cmd-item"><span class="cmd-code">/r [текст]</span><span class="cmd-desc">Рация фракции (для членов организации)</span></div>
+        <div class="cmd-item"><span class="cmd-code">/dep [текст]</span><span class="cmd-desc">Чат отдела внутри фракции</span></div>
+        <div class="cmd-item"><span class="cmd-code">/v [текст]</span><span class="cmd-desc">VIP-чат (только для VIP-игроков)</span></div>
+      </div>
+    </div>
+
+    <!-- ИМУЩЕСТВО / БИЗНЕС -->
+    <div class="cmd-section">
+      <div class="cmd-group-title">🏢 Имущество и бизнес</div>
+      <div class="cmd-grid">
+        <div class="cmd-item"><span class="cmd-code">/business</span><span class="cmd-desc">Информация о твоём бизнесе</span></div>
+        <div class="cmd-item"><span class="cmd-code">/sellbiz</span><span class="cmd-desc">Продать бизнес государству</span></div>
+        <div class="cmd-item"><span class="cmd-code">/sellmybiz [ID] [сумма]</span><span class="cmd-desc">Продать бизнес другому игроку</span></div>
+        <div class="cmd-item"><span class="cmd-code">/bizmusic</span><span class="cmd-desc">Установить звук при входе в бизнес</span></div>
+        <div class="cmd-item"><span class="cmd-code">/house</span><span class="cmd-desc">Информация о доме/квартире</span></div>
+        <div class="cmd-item"><span class="cmd-code">/sellhouse [ID] [сумма]</span><span class="cmd-desc">Продать жильё другому игроку</span></div>
+      </div>
+    </div>
+
+    <!-- СЕМЬЯ -->
+    <div class="cmd-section">
+      <div class="cmd-group-title">👨‍👩‍👧‍👦 Семья (Фама)</div>
+      <div class="cmd-grid">
+        <div class="cmd-item"><span class="cmd-code">/family</span><span class="cmd-desc">Информация о своей семье</span></div>
+        <div class="cmd-item"><span class="cmd-code">/fchat [текст]</span><span class="cmd-desc">Чат семьи</span></div>
+        <div class="cmd-item"><span class="cmd-code">/finvite [ID]</span><span class="cmd-desc">Пригласить в семью</span></div>
+        <div class="cmd-item"><span class="cmd-code">/fleave</span><span class="cmd-desc">Покинуть семью</span></div>
+        <div class="cmd-item"><span class="cmd-code">/fkick [ID]</span><span class="cmd-desc">Исключить из семьи (для лидера)</span></div>
+      </div>
+    </div>
+
+    <!-- ГОСОРГАНЫ -->
+    <div class="cmd-section">
+      <div class="cmd-group-title">👮 Государственные организации</div>
+      <div class="cmd-grid">
+        <div class="cmd-item"><span class="cmd-code">/wanted [ID] [причина]</span><span class="cmd-desc">Объявить игрока в розыск (полиция)</span></div>
+        <div class="cmd-item"><span class="cmd-code">/unwanted [ID]</span><span class="cmd-desc">Снять розыск с игрока</span></div>
+        <div class="cmd-item"><span class="cmd-code">/arrest [ID]</span><span class="cmd-desc">Арестовать игрока (нужны наручники)</span></div>
+        <div class="cmd-item"><span class="cmd-code">/fine [ID] [сумма]</span><span class="cmd-desc">Выписать штраф (ГИБДД)</span></div>
+        <div class="cmd-item"><span class="cmd-code">/heal [ID]</span><span class="cmd-desc">Оказать медицинскую помощь (медики)</span></div>
+        <div class="cmd-item"><span class="cmd-code">/gnews [текст]</span><span class="cmd-desc">Написать в государственные новости (СМИ)</span></div>
+      </div>
+    </div>
+
+    <div class="alert alert-info">
+      <div class="alert-label">💡 Полезные лайфхаки по командам</div>
+      <p>
+        <strong>/gps</strong> — открывает навигатор. Знай его наизусть, на обзвоне часто спрашивают "как найти X".<br>
+        <strong>/anim 30 1</strong> — персонаж ложится спать. Не получишь кик за АФК, опыт всё равно идёт.<br>
+        <strong>/stats</strong> — показывает весь прогресс: уровень, деньги, навыки, репутацию.<br>
+        Команды с <strong>[ID]</strong> — нужен ID игрока. Узнать: /id Имя_Фамилия или посмотреть над головой.
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== S5: MONEY ===== -->
+  <div class="section fade-in" id="money">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <span class="section-icon">💰</span>
+      <h2 class="section-title">Как фармить 50к+/день</h2>
+    </div>
+
+    <p>Заработок в Black Russia зависит от уровня. Ниже — <span class="hl">лучшие работы для каждого этапа</span> и схемы, как выжать максимум.</p>
+
+    <!-- ДОХОД ПО УРОВНЯМ -->
+    <div style="background:var(--br-card);border:1px solid var(--br-border);margin:1.25rem 0;overflow:hidden;">
+      <div style="background:rgba(204,0,0,0.15);padding:8px 14px;font-family:var(--font-head);font-size:12px;color:var(--br-red2);text-transform:uppercase;letter-spacing:0.1em;">
+        ▼ Лучшие работы по уровням
+      </div>
+      <div class="income-row">
+        <span class="income-icon">⛏️</span>
+        <span class="income-name">Шахтёр</span>
+        <span class="income-lvl">Уровень 1+</span>
+        <span class="income-desc" style="flex:1;font-size:12px;color:var(--br-muted);">Первая работа для новичков. Монотонно, но стабильно. Вход через NPC в шахте.</span>
+        <span class="income-val" style="color:var(--br-muted);">~5–15к/ч</span>
+      </div>
+      <div class="income-row">
+        <span class="income-icon">🚜</span>
+        <span class="income-name">Ферма / Пчеловод</span>
+        <span class="income-lvl">Уровень 3+</span>
+        <span class="income-desc" style="flex:1;font-size:12px;color:var(--br-muted);">Прокачай навык пчеловодства — аренда ульев даёт хороший пассивный доход. Первый миллион здесь.</span>
+        <span class="income-val" style="color:var(--br-orange2);">~10–20к/ч</span>
+      </div>
+      <div class="income-row">
+        <span class="income-icon">🚌</span>
+        <span class="income-name">Водитель автобуса</span>
+        <span class="income-lvl">Уровень 3+</span>
+        <span class="income-desc" style="flex:1;font-size:12px;color:var(--br-muted);">Нужны права B. Возишь пассажиров по маршрутам. Стабильно и не скучно, изучаешь карту.</span>
+        <span class="income-val" style="color:var(--br-orange2);">~15–25к/ч</span>
+      </div>
+      <div class="income-row">
+        <span class="income-icon">🪖</span>
+        <span class="income-name">Армия (квесты)</span>
+        <span class="income-lvl">Уровень 2+</span>
+        <span class="income-desc" style="flex:1;font-size:12px;color:var(--br-muted);">Квесты "Армейский барыга" и "Армейский барон" — по 20к каждые 30 минут. Плюс опыт!</span>
+        <span class="income-val" style="color:var(--br-gold2);">~40к/ч (квесты)</span>
+      </div>
+      <div class="income-row">
+        <span class="income-icon">🚛</span>
+        <span class="income-name">Дальнобойщик</span>
+        <span class="income-lvl">Уровень 10+</span>
+        <span class="income-desc" style="flex:1;font-size:12px;color:var(--br-muted);">Дальние маршруты. Хорошая оплата за рейс. Нужны права C.</span>
+        <span class="income-val" style="color:var(--br-gold2);">~40–60к/ч</span>
+      </div>
+      <div class="income-row">
+        <span class="income-icon">💰</span>
+        <span class="income-name">Инкассатор</span>
+        <span class="income-lvl">Уровень 10+</span>
+        <span class="income-desc" style="flex:1;font-size:12px;color:var(--br-muted);">Парная работа, собираешь деньги из банкоматов. Нужны: права B, лицензия на оружие, законопослушность.</span>
+        <span class="income-val" style="color:var(--br-gold2);">~50–80к/ч</span>
+      </div>
+      <div class="income-row">
+        <span class="income-icon">🤿</span>
+        <span class="income-name">Водолаз</span>
+        <span class="income-lvl">Уровень 18+</span>
+        <span class="income-desc" style="flex:1;font-size:12px;color:var(--br-muted);">Лучшая работа в игре. Аренда лодки → нырнул → сдал улов Капитану. В семье — бесплатная лодка.</span>
+        <span class="income-val" style="color:var(--br-red2);">~300к/ч</span>
+      </div>
+    </div>
+
+    <div class="alert alert-gold">
+      <div class="alert-label">💡 Схема 50к+ в день без усилий</div>
+      <p>
+        <strong>1. Армейские квесты</strong> — по 20к каждые 30 мин = 40к/ч. Делай 2 раза в день = 40к гарантировано.<br>
+        <strong>2. Блокпасс задания</strong> — открой блокпасс (★), выполняй ежедневки за монеты и деньги.<br>
+        <strong>3. Квесты /quests</strong> — многие дают по 5–20к. Проверяй ежедневно!<br>
+        <strong>4. Ферма/пчеловодство</strong> — пассивный доход пока занимаешься другим.<br>
+        <strong>5. PayDay</strong> — зарплата раз в час. Быть в игре минимум 20 мин активно!
+      </p>
+    </div>
+
+    <div class="alert alert-success">
+      <div class="alert-label">🌟 Как зарабатывать миллионы — долгосрочная стратегия</div>
+      <p>
+        <strong>Коллекционируй ивентовые предметы.</strong> Скин Снегурочки полученный бесплатно — продаётся за 12 миллионов. Не трать ивентовые вещи сразу!<br><br>
+        <strong>VIP + водолаз.</strong> С VIP-статусом и работой водолаза реально зарабатывать 3–4 млн в день.<br><br>
+        <strong>Бизнес.</strong> Купленный ларёк/магазин приносит пассивный доход. Стоимость бизнеса растёт — это инвестиция.
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== S6: LEVEL UP ===== -->
+  <div class="section fade-in" id="lvlup">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <span class="section-icon">⚡</span>
+      <h2 class="section-title">Как быстро поднять уровень</h2>
+    </div>
+
+    <p>Опыт (EXP) нужен для прокачки уровня. Уровень открывает <span class="hl">работы, фракции, возможности</span>. Вот полная система и лучшие способы.</p>
+
+    <div class="alert alert-info">
+      <div class="alert-label">ℹ️ Как начисляется опыт</div>
+      <p>Опыт даётся <strong>каждый час (PayDay)</strong>, если ты был активен минимум 20 минут. Без активности — опыт не идёт. Также опыт даётся за выполнение <strong>квестов</strong> (/quests).</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-title">Вступи в Армию — лучший старт</div>
+          <div class="step-desc">Армия — самое безопасное место для прокачки. Спи в казарме (<strong>/anim 30 1</strong>) — администраторы не кикают спящих, опыт продолжает идти. Выполняй армейские квесты каждые 30 минут по 20к.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <div class="step-title">Выполняй квесты /quests каждый день</div>
+          <div class="step-desc">Открой /quests и смотри, что доступно. Квесты дают прямой опыт и деньги. Некоторые квесты простые — "пройди X метров", "поговори с NPC". Обновляются ежедневно.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <div class="step-title">Блокпасс — ежедневные задания</div>
+          <div class="step-desc">Открой меню со значком ★. Там набор заданий сезона. За выполнение — опыт, деньги, временные авто. Делай ВСЕ ежедневные задания без исключений.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div>
+          <div class="step-title">Максимальное время онлайна</div>
+          <div class="step-desc">Каждый час в игре = +1 EXP (×2 в двойной опыт = +2 EXP). Просто держи игру открытой и будь активным. 24 часа онлайна = 24 EXP = примерно 3–5 уровней на начальном этапе.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div>
+          <div class="step-title">Сдай на права и выполни стартовые задания</div>
+          <div class="step-desc">Автошкола, первые миссии, курьер — всё это даёт дополнительный опыт. Не пропускай стартовые туториалы.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));">
+      <div class="br-card" style="border-top-color:var(--br-green2);">
+        <div class="br-card-title">Уровень 2</div>
+        <div class="br-card-val" style="color:var(--br-green2);">3 EXP</div>
+        <div class="br-card-desc">Армейские квесты, мопед</div>
+      </div>
+      <div class="br-card" style="border-top-color:var(--br-blue2);">
+        <div class="br-card-title">Уровень 5</div>
+        <div class="br-card-val" style="color:var(--br-blue2);">~15 EXP</div>
+        <div class="br-card-desc">Больше работ, права A/B</div>
+      </div>
+      <div class="br-card" style="border-top-color:var(--br-gold2);">
+        <div class="br-card-title">Уровень 10</div>
+        <div class="br-card-val" style="color:var(--br-gold2);">~40 EXP</div>
+        <div class="br-card-desc">Инкассатор, лидерство (гос)</div>
+      </div>
+      <div class="br-card" style="border-top-color:var(--br-red2);">
+        <div class="br-card-title">Уровень 18</div>
+        <div class="br-card-val" style="color:var(--br-red2);">~90 EXP</div>
+        <div class="br-card-desc">Водолаз — 300к/ч</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== S7: RESELLER ===== -->
+  <div class="section fade-in" id="reseller">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <span class="section-icon">🚗</span>
+      <h2 class="section-title">Как стать перекупом</h2>
+    </div>
+
+    <p>Перекупщик (перекуп) — это игрок, который зарабатывает на <span class="hl">перепродаже авто, имущества и редких предметов</span>. Это честная RP-профессия, не требующая фракции.</p>
+
+    <div class="alert alert-gold">
+      <div class="alert-label">💡 Что можно перепродавать</div>
+      <p>
+        <strong>Автомобили</strong> — покупаешь дешевле у игроков, продаёшь дороже в объявлениях<br>
+        <strong>Квартиры и дома</strong> — недвижимость растёт в цене, особенно в центре города<br>
+        <strong>Ивентовые скины и предметы</strong> — самый прибыльный сегмент, редкие вещи стоят миллионы<br>
+        <strong>Виртуальные валюты / VIP</strong> — покупаешь по выгодной цене, перепродаёшь выше<br>
+        <strong>Ресурсы и предметы</strong> — добытые на работах материалы, медикаменты, оружие
+      </p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-title">Изучи рынок — понимай цены</div>
+          <div class="step-desc">Смотри объявления других игроков (/ad или через рацию). Замечай по какой цене продают авто определённой марки. Знай реальную стоимость популярных машин и имущества.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <div class="step-title">Находи выгодные предложения</div>
+          <div class="step-desc">Следи за объявлениями в игровом чате и форуме. Срочные продажи ниже рынка — твой шанс. Также предлагай покупку напрямую тем, у кого стоят авто.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <div class="step-title">Покупай и продавай через /sellmybiz или /sellcar</div>
+          <div class="step-desc">Для имущества — <strong>/sellhouse [ID] [сумма]</strong> или <strong>/sellmybiz [ID] [сумма]</strong>. Торгуй только через официальные игровые команды — это безопасно.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div>
+          <div class="step-title">Инвестируй в ивентовые предметы</div>
+          <div class="step-desc">Это самый прибыльный способ. Ивентовые скины, временные авто из блокпасса — со временем становятся редкостью и стоят в 10–100 раз дороже. <strong>Не трать ивентовые вещи — копи их!</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert alert-danger">
+      <div class="alert-label">❗ Правила безопасной торговли</div>
+      <p>
+        Все сделки проводи <strong>только через официальные игровые команды</strong>, не через "доверие" без подтверждения.<br>
+        Не переводи деньги первым незнакомцу — используй системные команды продажи.<br>
+        При продаже авто: убедись что машина в наличии и получи деньги через команду, не просто так.
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== S8: ADMIN ===== -->
+  <div class="section fade-in" id="admin">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <span class="section-icon">👮</span>
+      <h2 class="section-title">Как стать Хелпером, Лидером и Администратором</h2>
+    </div>
+
+    <p>Карьерная лестница Black Russia: <span class="hl">Игрок → Хелпер/Агент поддержки → Администратор</span>, либо <span class="hl">Игрок → Лидер организации → Администратор</span>.</p>
+
+    <!-- ХЕЛПЕР -->
+    <div style="background:var(--br-card);border:1px solid var(--br-border);border-top:2px solid var(--br-green2);padding:1.1rem 1.25rem;margin-bottom:10px;">
+      <div style="font-family:var(--font-head);font-size:15px;color:var(--br-green2);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">Путь 1: Хелпер / Агент поддержки</div>
+      <ul class="checklist">
+        <li><div class="check-box ck-ok">✓</div><div><strong>Требования:</strong> Возраст 15+, стабильный онлайн, микрофон (Discord), грамотная речь, знание правил и команд, без ЧС и варнов</div></li>
+        <li><div class="check-box ck-ok">✓</div><div>Подай заявку на форуме сервера в разделе "Заявки на Хелпера/Агента поддержки"</div></li>
+        <li><div class="check-box ck-ok">✓</div><div>После одобрения — тебе напишут в VK/Discord и добавят в беседу кандидатов</div></li>
+        <li><div class="check-box ck-ok">✓</div><div>Пройди обзвон: отвечай на вопросы про RP-термины, правила сервера, команды</div></li>
+        <li><div class="check-box ck-ok">✓</div><div>На должности: отрабатывай 3+ часа в день, отвечай в /report, повышай уровень хелпера</div></li>
+        <li><div class="check-box ck-ok">✓</div><div>Минимум 10 дней + 1000 ответов на вопросы → можно претендовать на Администратора</div></li>
+      </ul>
+    </div>
+
+    <!-- ЛИДЕР -->
+    <div style="background:var(--br-card);border:1px solid var(--br-border);border-top:2px solid var(--br-gold2);padding:1.1rem 1.25rem;margin-bottom:10px;">
+      <div style="font-family:var(--font-head);font-size:15px;color:var(--br-gold2);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">Путь 2: Лидер организации</div>
+      <ul class="checklist">
+        <li><div class="check-box ck-gold">★</div><div><strong>Гос. орг. (полиция, армия, ГИБДД):</strong> с 10 уровня. <strong>Нелегальные (ОПГ):</strong> с 8 уровня</div></li>
+        <li><div class="check-box ck-gold">★</div><div>Требования: 15+, стабильный онлайн, микрофон, без банов/варнов, RP-биография персонажа, аккаунт VK без фейков</div></li>
+        <li><div class="check-box ck-gold">★</div><div>Заполни заявку на форуме: профессионально, грамотно, с биографией персонажа и скринами статистики</div></li>
+        <li><div class="check-box ck-gold">★</div><div>Пройди обзвон с руководством. Вопросы: обязанности лидера, правила фракции, RP-ситуации</div></li>
+        <li><div class="check-box ck-gold">★</div><div>Полный срок лидера — 25 дней. Отстоял → можно подать на Администратора</div></li>
+      </ul>
+    </div>
+
+    <!-- АДМИНИСТРАТОР -->
+    <div style="background:var(--br-card);border:1px solid var(--br-border);border-top:2px solid var(--br-red2);padding:1.1rem 1.25rem;margin-bottom:10px;">
+      <div style="font-family:var(--font-head);font-size:15px;color:var(--br-red2);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">Администратор — финальный уровень</div>
+      <ul class="checklist">
+        <li><div class="check-box ck-warn">!</div><div>Попасть напрямую нельзя — нужно сначала быть Хелпером (10 дней + 1000 ответов) или Лидером (25 дней полного срока)</div></li>
+        <li><div class="check-box ck-warn">!</div><div>Требования: знание ВСЕХ правил проекта, знание всех команд сервера, отсутствие серьёзных наказаний за последние 30 дней</div></li>
+        <li><div class="check-box ck-warn">!</div><div>Не быть действующим лидером, хелпером или администратором на ДРУГИХ серверах/проектах одновременно</div></li>
+        <li><div class="check-box ck-ok">✓</div><div>Критерии указаны на форуме твоего сервера — изучи их внимательно перед подачей заявки</div></li>
+      </ul>
+    </div>
+
+    <div class="alert alert-gold">
+      <div class="alert-label">⭐ Советы для успешной карьеры</div>
+      <p>
+        <strong>Репутация важнее всего.</strong> Будь вежливым, адекватным и помогай другим игрокам ещё до подачи заявки.<br>
+        <strong>Никаких нарушений.</strong> Даже один серьёзный варн за последние 30 дней = отказ.<br>
+        <strong>Активность видна.</strong> Администраторы смотрят на реальную активность, а не только на слова в заявке.<br>
+        <strong>Оформление заявки.</strong> Пиши грамотно, без ошибок, с деталями — первое впечатление создаётся здесь.
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== S9: BUSINESS & VIP ===== -->
+  <div class="section fade-in" id="business">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <span class="section-icon">🏢</span>
+      <h2 class="section-title">Бизнес и VIP</h2>
+    </div>
+
+    <p>Бизнес — долгосрочная инвестиция. VIP — буст к комфорту и скорости прокачки. Правильная комбинация = быстрый рост.</p>
+
+    <div style="background:var(--br-card);border:1px solid var(--br-border);margin:1.25rem 0;overflow:hidden;">
+      <div style="background:rgba(212,160,23,0.1);padding:8px 14px;font-family:var(--font-head);font-size:12px;color:var(--br-gold2);text-transform:uppercase;letter-spacing:0.1em;">
+        ▼ Типы бизнесов
+      </div>
+      <div class="income-row">
+        <span class="income-icon">🏪</span>
+        <span class="income-name">Ларёк 24/7</span>
+        <span class="income-desc" style="flex:1;font-size:12px;color:var(--br-muted);">Самый доступный бизнес. Продаёт товары игрокам автоматически.</span>
+        <span class="income-val" style="color:var(--br-gold2);">Пассивный доход</span>
+      </div>
+      <div class="income-row">
+        <span class="income-icon">🍕</span>
+        <span class="income-name">Кафе / Ресторан</span>
+        <span class="income-desc" style="flex:1;font-size:12px;color:var(--br-muted);">Требует активного управления, но приносит больше.</span>
+        <span class="income-val" style="color:var(--br-gold2);">Средний доход</span>
+      </div>
+      <div class="income-row">
+        <span class="income-icon">🎰</span>
+        <span class="income-name">Казино / СТО</span>
+        <span class="income-desc" style="flex:1;font-size:12px;color:var(--br-muted);">Выставляется на аукцион каждые 15 дней. Статусный бизнес. Покупают ради престижа.</span>
+        <span class="income-val" style="color:var(--br-red2);">Высокие риски</span>
+      </div>
+    </div>
+
+    <div class="alert alert-info">
+      <div class="alert-label">ℹ️ Правило трёх слотов</div>
+      <p>При регистрации у тебя есть <strong>3 бизнес-слота</strong>: один для традиционного бизнеса, один для особого, один для малого. Бизнес требует регулярного внимания, иначе он может "упасть". Стоимость бизнеса растёт со временем — это инвестиция!</p>
+    </div>
+
+    <!-- VIP -->
+    <div style="margin:1.5rem 0 0.75rem;font-family:var(--font-head);font-size:14px;color:var(--br-red2);text-transform:uppercase;letter-spacing:0.1em;">VIP-статусы</div>
+
+    <div class="vip-grid">
+      <div class="vip-card" style="border-top:2px solid #888;">
+        <div class="vip-tier" style="color:#aaa;">Bronze VIP</div>
+        <div class="vip-price">Начальный</div>
+        <div class="vip-perks">
+          Команда /leave<br>
+          Дополнительные слоты инвентаря<br>
+          Цветной ник<br>
+          Доп. аксессуары
+        </div>
+      </div>
+      <div class="vip-card" style="border-top:2px solid var(--br-gold);">
+        <div class="vip-tier" style="color:var(--br-gold2);">Gold VIP</div>
+        <div class="vip-price">Средний</div>
+        <div class="vip-perks">
+          Все преимущества Bronze<br>
+          Доп. слоты бизнеса<br>
+          VIP-чат (/v)<br>
+          Больший инвентарь
+        </div>
+      </div>
+      <div class="vip-card" style="border-top:2px solid #e8e8ff;">
+        <div class="vip-tier" style="color:#e8e8ff;">Platinum VIP</div>
+        <div class="vip-price">Премиум</div>
+        <div class="vip-perks">
+          Все преимущества Gold<br>
+          Донат-валюта каждый час<br>
+          Максимум слотов<br>
+          Эксклюзивные функции
+        </div>
+      </div>
+    </div>
+
+    <div class="alert alert-success">
+      <div class="alert-label">✅ Как получить VIP бесплатно</div>
+      <p>
+        <strong>Блокпасс</strong> — иногда даёт VIP на несколько часов в качестве награды.<br>
+        <strong>Ивентовые кейсы</strong> — открывай кейсы из ивентов, VIP выпадает как приз.<br>
+        <strong>Ежедневный календарь</strong> — заходи в игру каждый день, по стрику иногда выдают VIP.<br>
+        <strong>Промокоды</strong> — официальные коды проекта иногда дают временный VIP.<br>
+        Если выпал VIP — <strong>не трать сразу!</strong> Сохрани или продай с выгодой.
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== S10: SECRETS ===== -->
+  <div class="section fade-in" id="secrets">
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <span class="section-icon">🔥</span>
+      <h2 class="section-title">Секреты, фишки и лайфхаки</h2>
+    </div>
+
+    <p>Вещи, которые ты не найдёшь в официальной документации — только опыт игроков.</p>
+
+    <ul class="checklist">
+      <li>
+        <div class="check-box ck-gold">★</div>
+        <div><strong>АФК без кика — спи в казарме.</strong> Команда /anim 30 1 — персонаж ложится спать. Администраторы не кикают спящих. Опыт и PayDay продолжают идти. Лучший способ набирать EXP пассивно.</div>
+      </li>
+      <li>
+        <div class="check-box ck-gold">★</div>
+        <div><strong>Водолаз: перезапускай лодку.</strong> Если точка нырялки слишком далеко — выгрузи и снова погрузи лодку. Новая точка будет случайной, возможно ближе. Экономит время.</div>
+      </li>
+      <li>
+        <div class="check-box ck-gold">★</div>
+        <div><strong>Ивентовые предметы = инвестиция.</strong> Никогда не трать ивентовые скины, авто и аксессуары сразу. Через время они дорожают в 10–100 раз. Скин Снегурочки → 12 миллионов.</div>
+      </li>
+      <li>
+        <div class="check-box ck-gold">★</div>
+        <div><strong>Армейские квесты — лучший ранний фарм.</strong> "Барыга" и "Барон" — каждые 30 минут по 20к. За один день можно сделать 8 циклов = 320к. Плюс опыт.</div>
+      </li>
+      <li>
+        <div class="check-box ck-ok">✓</div>
+        <div><strong>/gps — навигатор на все случаи жизни.</strong> Забудь как искать места вручную. В /gps есть всё: больницы, фракции, магазины, работы. На обзвоне всегда упоминай эту команду.</div>
+      </li>
+      <li>
+        <div class="check-box ck-ok">✓</div>
+        <div><strong>Вступи в семью (фаму) как можно раньше.</strong> Семья = бесплатная лодка для водолаза, советы опытных, поддержка. Ищи активные семьи через объявления в чате.</div>
+      </li>
+      <li>
+        <div class="check-box ck-ok">✓</div>
+        <div><strong>Не трать все деньги на авто.</strong> Транспортные средства — не инвестиция, а расход. Вкладывай деньги в бизнес и ивентовые предметы. Дорогое авто на начальном этапе = потеря времени на восстановление капитала.</div>
+      </li>
+      <li>
+        <div class="check-box ck-ok">✓</div>
+        <div><strong>Читай объявления в игровом чате.</strong> Там регулярно продают недвижимость и авто по бросовым ценам ("срочно уезжаю", "ухожу из игры"). Лучшие перекупные сделки именно здесь.</div>
+      </li>
+      <li>
+        <div class="check-box ck-warn">!</div>
+        <div><strong>Не нарушай правила в первые дни.</strong> Репутация формируется с первого дня. Один серьёзный бан закроет тебе путь в хелперы и лидеры минимум на 30 дней.</div>
+      </li>
+      <li>
+        <div class="check-box ck-warn">!</div>
+        <div><strong>Никогда не торгуй вне игровых команд.</strong> "Давай переведи мне деньги, потом я дам тебе авто" — классический скам. Только /sellcar, /sellhouse, /sellmybiz. Официальные системы = защита.</div>
+      </li>
+      <li>
+        <div class="check-box ck-ok">✓</div>
+        <div><strong>Для обзвона учи /gps наизусть.</strong> На каждом обзвоне спрашивают "как найти больницу/ГИБДД/банк?" Ответ: "Открыть /gps → нужный раздел → маркер на карте". Быстро, чётко, правильно.</div>
+      </li>
+      <li>
+        <div class="check-box ck-gold">★</div>
+        <div><strong>Тренажёрный зал — качай силу.</strong> Сила прокачивается в спортзале (/gym) за деньги. Влияет на урон в рукопашном бою. Не даёт EXP уровня, но открывает возможности в RP-конфликтах.</div>
+      </li>
+    </ul>
+
+    <div class="quote-block">
+      // Итог: Black Russia — это марафон, не спринт.<br>
+      // Лучшие игроки = самые терпеливые и грамотные.<br>
+      // Знаешь правила + активен + не нарушаешь = успех гарантирован.
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- FOOTER -->
+<div class="guide-footer">
+  <div class="footer-logo"><span>BLACK</span> RUSSIA</div>
+  <p style="font-family:var(--font-mono);font-size:11px;color:var(--br-muted);margin-top:6px;">МЕГАПАК 10в1 · Актуально 2026</p>
+  <p style="font-family:var(--font-mono);font-size:11px;color:var(--br-muted);margin-top:3px;">RP Термины · Команды · Фарм · Обзвоны · Карьера · Секреты</p>
+  <div style="margin-top:1rem;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+    <span class="pack-badge">☎ Обзвон без паники</span>
+    <span class="pack-badge">💰 300к/ч водолаз</span>
+    <span class="pack-badge">👮 Путь в администраторы</span>
+  </div>
+</div>
+
+<script>
+// Reading progress
+window.addEventListener('scroll', () => {
+  const prog = Math.min(window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100, 100);
+  document.getElementById('readingBar').style.width = prog + '%';
+});
+
+// Fade in on scroll
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
